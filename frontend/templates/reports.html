@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Reports</h1><p>Calculated from recorded database entries.</p></div>
+<div style="display:flex;gap:8px;align-items:center"><select id="rx" style="width:240px" aria-label="Examination"><option value="">All examinations</option>{% for x in exams %}<option value="{{ x.id }}">{{ x.title }}</option>{% endfor %}</select>
+<label style="margin:0;display:flex;gap:6px;font-weight:400"><input type="checkbox" id="rs"> Include simulated</label></div></div>
+<div class="facts" id="facts"></div>
+<div class="grid2"><section class="panel"><header><h2>Events grouped by type</h2></header><div class="body"><div class="chart-box"><canvas id="chType"></canvas></div><div class="empty" id="chEmpty" hidden>No events recorded for this selection.</div></div></section>
+<section class="panel"><header><h2>Examination summary</h2></header><div class="table-wrap"><table><thead><tr><th>Examination</th><th class="right">Students</th><th class="right">Completed</th><th class="right">Events</th></tr></thead><tbody id="byExam"></tbody></table></div></section></div>
+<section class="panel"><header><h2>Student summary</h2></header><div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Examination</th><th class="right">Events</th><th class="right">High severity</th><th>Last event</th></tr></thead><tbody id="byStudent"></tbody></table></div></section>
+<section class="panel"><header><h2>Completed sessions</h2></header><div class="table-wrap"><table><thead><tr><th>Student</th><th>Examination</th><th>Status</th><th>Submitted</th><th class="right">Score</th><th class="right">Events</th><th></th></tr></thead><tbody id="sessions"></tbody></table></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script><script src="{{ url_for('static', filename='js/reports.js') }}"></script>{% endblock %}

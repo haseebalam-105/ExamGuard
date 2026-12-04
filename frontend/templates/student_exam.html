@@ -1,0 +1,40 @@
+{% from "_macros.html" import icon %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examination - ExamGuard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}"></head>
+<body class="student">{% include "_sprite.html" %}
+<div class="s-top"><div class="name">{{ icon('shield-alert') }} <span id="examTitle">ExamGuard</span></div>
+<div style="display:flex;gap:20px;align-items:center"><span class="who" id="who"></span><span class="timer" id="timer" hidden>{{ icon('clock') }}<span id="tv">--:--</span></span></div></div>
+
+<!-- Step 1: instructions -->
+<section id="s1" class="s-wrap" hidden><div class="steps"><div class="cur">1. Instructions</div><div>2. Camera</div><div>3. Examination</div></div>
+<div class="s-card"><h1 id="t1"></h1><p class="muted" id="dur"></p><h3 style="margin:14px 0 8px">Rules</h3><ul class="rules" id="rules"></ul>
+<h3 style="margin:14px 0 8px">What is monitored</h3>
+<ul class="rules"><li>Your webcam image is analysed during the exam to detect: no face, more than one face, sustained head movement toward the edge of the frame, and large movement.</li>
+<li>When one of these happens, a screenshot and the time are saved and shown to your teacher for review.</li><li>Flags are not accusations. A teacher reviews them.</li><li>Nothing is captured until you start the exam. The camera stops when you submit.</li></ul>
+<label style="display:flex;gap:8px;font-weight:400;margin:14px 0"><input type="checkbox" id="agree"> I have read the rules and agree to webcam monitoring during this examination.</label>
+<button class="btn primary" id="to2" disabled>Continue to camera setup</button></div></section>
+
+<!-- Step 2: camera -->
+<section id="s2" class="s-wrap" hidden><div class="steps"><div class="done">1. Instructions</div><div class="cur">2. Camera</div><div>3. Examination</div></div>
+<div class="s-card"><h1>Set up your camera</h1><p class="muted">Allow camera access, then run a check. The check frame is analysed once and discarded; nothing is stored.</p>
+<div class="cam-box"><video id="pv" autoplay playsinline muted></video><div class="msg" id="pvMsg">Camera is off</div></div>
+<div class="check-result" id="chk" hidden></div><div class="err" id="camErr" role="alert"></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="allow">{{ icon('camera') }} Allow camera</button><button class="btn" id="check" disabled>{{ icon('scan-face') }} Run camera check</button>
+<button class="btn primary" id="begin" disabled>{{ icon('play') }} Start examination</button></div></div></section>
+
+<!-- Step 3: exam -->
+<section id="s3" hidden><div class="exam-layout"><div><div id="qs"></div>
+<div class="submit-bar"><span class="muted" id="prog"></span><button class="btn primary" id="submit">Submit examination</button></div></div>
+<aside class="side"><div class="cam-box"><video id="lv" autoplay playsinline muted></video><canvas id="ov"></canvas></div>
+<div class="mon normal" id="mon"><b id="monT">Monitoring active</b><span id="monD" class="muted small">Waiting for first frame</span></div>
+<p class="note">Keep your face inside the frame and stay alone. Your camera stops when you submit.</p></aside></div></section>
+
+<!-- Done -->
+<section id="s4" class="s-wrap" hidden><div class="s-card"><h1>Examination submitted</h1><p>Your answers were received<span id="doneAns"></span>. Your camera has been turned off.</p>
+<p class="muted">Reference <span class="confirm-ref" id="ref"></span> &nbsp; Submitted <span id="doneAt"></span></p><p class="muted">You can close this window.</p></div></section>
+
+<div class="modal-bg" id="cm" role="dialog" aria-modal="true" aria-labelledby="cmt"><div class="modal narrow"><header><h2 id="cmt">Submit examination?</h2></header>
+<div class="body" id="cmb"></div><footer><button class="btn" id="cmNo">Keep working</button><button class="btn primary" id="cmYes">Submit now</button></footer></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script><script src="{{ url_for('static', filename='js/student.js') }}"></script>
+</body></html>

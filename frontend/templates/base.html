@@ -1,0 +1,27 @@
+{% from "_macros.html" import icon %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ExamGuard{% endblock %} - ExamGuard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head><body>
+{% include "_sprite.html" %}
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">{{ icon('shield-alert') }} ExamGuard</div>
+  <nav class="nav" aria-label="Main">
+    <a href="{{ url_for('teacher.dashboard') }}" class="{{ 'active' if active=='dashboard' }}">{{ icon('layout-dashboard') }} Dashboard</a>
+    <a href="{{ url_for('teacher.exams') }}" class="{{ 'active' if active=='exams' }}">{{ icon('file-text') }} Examinations</a>
+    <a href="{{ url_for('teacher.live') }}" class="{{ 'active' if active=='live' }}">{{ icon('video') }} Live monitoring</a>
+    <a href="{{ url_for('teacher.events_page') }}" class="{{ 'active' if active=='events' }}">{{ icon('triangle-alert') }} Suspicious activity</a>
+    <a href="{{ url_for('teacher.reports_page') }}" class="{{ 'active' if active=='reports' }}">{{ icon('activity') }} Reports</a>
+    <div class="sep"></div>
+    <a href="{{ url_for('teacher.settings_page') }}" class="{{ 'active' if active=='settings' }}">{{ icon('settings') }} Detection settings</a>
+    <a href="{{ url_for('teacher.testlab_page') }}" class="{{ 'active' if active=='testlab' }}">{{ icon('flask-conical') }} Test lab</a>
+  </nav>
+  <div class="user"><b>{{ session.get('teacher_name') }}</b>Teacher<br><a href="{{ url_for('auth.logout') }}">{{ icon('log-out') }} Sign out</a></div>
+</aside>
+<main class="main">{% block content %}{% endblock %}</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

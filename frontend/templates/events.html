@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Suspicious activity{% endblock %}
+{% from "_macros.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Suspicious activity</h1><p>Each entry is an automatic flag that requires review. A flag is not proof of misconduct.</p></div>
+<a class="btn" id="csv" href="#">{{ icon('download') }} Export CSV</a></div>
+<section class="panel"><form class="filters" id="filters">
+<div class="field"><label for="fx">Examination</label><select id="fx"><option value="">All</option>{% for x in exams %}<option value="{{ x.id }}">{{ x.title }}</option>{% endfor %}</select></div>
+<div class="field"><label for="fs">Student name or ID</label><input id="fs" type="text"></div>
+<div class="field"><label for="ft">Event type</label><select id="ft"><option value="">All</option>{% for t in types %}<option value="{{ t.key }}">{{ t.label }}</option>{% endfor %}</select></div>
+<div class="field"><label for="fv">Severity</label><select id="fv"><option value="">All</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+<div class="field"><label for="fr">Review</label><select id="fr"><option value="">All</option><option value="pending">Pending</option><option value="flagged">Flagged</option><option value="cleared">Cleared</option></select></div>
+<div class="field"><label for="ff">From</label><input id="ff" type="date"></div><div class="field"><label for="fe">To</label><input id="fe" type="date"></div>
+<div class="field"><label for="fo">Source</label><select id="fo"><option value="">Webcam only</option><option value="all">Webcam and simulated</option><option value="simulated">Simulated only</option></select></div>
+</form>
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Examination</th><th>Event</th><th>Time</th><th>Severity</th><th>Evidence</th><th>Review</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="proc" id="count"></div></section>
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal">
+<header><h2 id="mt">Event</h2><button class="btn sm" id="mclose" aria-label="Close">{{ icon('x') }}</button></header>
+<div class="body" id="mbody"></div>
+<footer><button class="btn" data-rv="cleared">Mark as cleared</button><button class="btn danger" data-rv="flagged">Flag for follow-up</button><button class="btn" data-rv="pending">Reset to pending</button></footer></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/events.js') }}"></script>{% endblock %}

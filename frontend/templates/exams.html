@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Examinations{% endblock %}
+{% from "_macros.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Examinations</h1><p>Create examinations and share their access codes with students.</p></div></div>
+<div class="grid-main">
+<section class="panel"><header><h2>All examinations</h2></header>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Access code</th><th>Duration</th><th>Status</th><th class="right">Participants</th><th class="right">Events</th><th></th></tr></thead><tbody>
+{% for x in exams %}<tr><td><a href="{{ url_for('teacher.exam_detail', exam_id=x.id) }}"><b>{{ x.title }}</b></a><div class="muted small">{{ x.question_count }} questions</div></td>
+<td><span class="code">{{ x.access_code }}</span></td><td class="nowrap">{{ x.duration_minutes }} min</td><td><span class="tag {{ x.status }}">{{ 'Open' if x.status=='open' else 'Closed' }}</span></td>
+<td class="right">{{ x.participants }}</td><td class="right">{{ x.event_count }}</td><td class="right"><a class="btn sm" href="{{ url_for('teacher.exam_detail', exam_id=x.id) }}">View details</a></td></tr>
+{% else %}<tr><td colspan="7" class="empty">No examinations yet. Create the first one with the form.</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section class="panel"><header><h2>Create examination</h2></header><div class="body">
+<form id="newExam"><div class="field"><label for="t">Examination name</label><input id="t" type="text" maxlength="120" required></div>
+<div class="field"><label for="d">Duration (minutes)</label><input id="d" type="number" min="1" max="480" value="30" required></div>
+<div class="field"><label for="i">Instructions for students</label><textarea id="i" placeholder="One rule per line"></textarea></div>
+<div class="err" id="newErr" role="alert"></div>
+<button class="btn primary">Create and generate code</button>
+<p class="hint">A six-character access code is generated. Add questions on the details page.</p></form></div></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/exams.js') }}"></script>{% endblock %}

@@ -1,0 +1,13 @@
+{% from "_macros.html" import icon %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher sign in - ExamGuard</title><link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body>{% include "_sprite.html" %}
+<div class="login-wrap"><div class="login-box">
+<div class="top">{{ icon('shield-alert') }} ExamGuard</div>
+<form method="post">
+  <h2 style="margin-bottom:14px">Teacher sign in</h2>
+  {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+  <div class="field"><label for="u">Username</label><input id="u" name="username" type="text" autocomplete="username" required autofocus></div>
+  <div class="field"><label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
+  <button class="btn primary" style="width:100%;justify-content:center">Sign in</button>
+  <p class="hint" style="margin-top:14px">Students do not sign in here. <a href="{{ url_for('student.join_page') }}">Go to the student entry page</a>.</p>
+</form></div></div></body></html>

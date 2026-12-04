@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% from "_macros.html" import icon %}
+{% block content %}
+<div class="page-head"><div><h1>Dashboard</h1><p>Overview of examinations and monitoring activity. Webcam events only; simulated test events are excluded.</p></div>
+<a class="btn primary" href="{{ url_for('teacher.exams') }}">{{ icon('plus') }} New examination</a></div>
+<div class="facts" id="facts"></div>
+<div class="grid2">
+  <section class="panel"><header><h2>Suspicious events by type</h2></header><div class="body"><div class="chart-box"><canvas id="chType"></canvas></div><div class="empty" id="chTypeEmpty" hidden>No events recorded yet.</div></div></section>
+  <section class="panel"><header><h2>Events per examination</h2></header><div class="body"><div class="chart-box"><canvas id="chExam"></canvas></div><div class="empty" id="chExamEmpty" hidden>No examinations yet.</div></div></section>
+</div>
+<div class="grid-main">
+  <section class="panel"><header><h2>Recent suspicious events</h2><a href="{{ url_for('teacher.events_page') }}" class="small">View all events</a></header>
+    <div class="table-wrap"><table><thead><tr><th>Student</th><th>Examination</th><th>Event</th><th>Time</th><th>Severity</th><th>Review</th></tr></thead><tbody id="recent"></tbody></table></div></section>
+  <section class="panel"><header><h2>Recent examination activity</h2></header><ul class="timeline" id="activity"></ul></section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script><script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

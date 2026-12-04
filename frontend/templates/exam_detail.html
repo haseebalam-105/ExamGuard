@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}{{ exam.title }}{% endblock %}
+{% from "_macros.html" import icon %}
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('teacher.exams') }}">Examinations</a> / {{ exam.title }}</div>
+<div class="page-head"><div><h1>{{ exam.title }}</h1><p>Created {{ exam.created_at }}</p></div>
+<div style="display:flex;gap:8px"><button class="btn" id="regen">{{ icon('refresh-cw') }} New access code</button>
+<button class="btn {{ 'danger' if exam.status=='open' else 'primary' }}" id="toggle" data-status="{{ exam.status }}">{{ 'Close examination' if exam.status=='open' else 'Reopen examination' }}</button></div></div>
+<div class="facts" data-exam="{{ exam.id }}">
+<div><div class="l">Access code</div><div class="v"><span class="code" id="codeVal">{{ exam.access_code }}</span></div></div>
+<div><div class="l">Status</div><div class="v"><span class="tag {{ exam.status }}" style="font-size:15px">{{ 'Open' if exam.status=='open' else 'Closed' }}</span></div></div>
+<div><div class="l">Duration</div><div class="v">{{ exam.duration_minutes }} min</div></div>
+<div><div class="l">Questions</div><div class="v">{{ questions|length }}</div></div>
+<div><div class="l">Participants</div><div class="v">{{ participants|length }}</div></div></div>
+<div class="grid2">
+<section class="panel"><header><h2>Instructions</h2></header><div class="body">{% for l in exam.instructions.splitlines() if l.strip() %}<p style="margin:0 0 6px">{{ l }}</p>{% else %}<span class="muted">No instructions entered.</span>{% endfor %}</div></section>
+<section class="panel"><header><h2>Add question</h2></header><div class="body"><form id="qForm">
+<div class="field"><label for="qt">Question</label><input id="qt" type="text" required></div>
+<div class="form-row"><div class="field"><label for="qa">Option A</label><input id="qa" type="text" required></div><div class="field"><label for="qb">Option B</label><input id="qb" type="text" required></div></div>
+<div class="form-row"><div class="field"><label for="qc">Option C</label><input id="qc" type="text" required></div><div class="field"><label for="qd">Option D</label><input id="qd" type="text" required></div></div>
+<div class="field" style="max-width:180px"><label for="qk">Correct answer</label><select id="qk"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+<div class="err" id="qErr" role="alert"></div><button class="btn primary">Add question</button></form></div></section></div>
+<section class="panel"><header><h2>Questions</h2></header><div class="table-wrap"><table><thead><tr><th>#</th><th>Question</th><th>Options</th><th>Correct</th><th></th></tr></thead><tbody>
+{% for q in questions %}<tr><td>{{ loop.index }}</td><td>{{ q.text }}</td><td class="small muted">A. {{ q.option_a }}<br>B. {{ q.option_b }}<br>C. {{ q.option_c }}<br>D. {{ q.option_d }}</td><td>{{ q.correct_option }}</td><td class="right"><button class="btn sm danger" data-del="{{ q.id }}">Delete</button></td></tr>
+{% else %}<tr><td colspan="5" class="empty">No questions yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><header><h2>Participants</h2></header><div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Status</th><th>Started</th><th>Submitted</th><th class="right">Score</th><th class="right">Events</th><th></th></tr></thead><tbody>
+{% for p in participants %}<tr><td>{{ p.full_name }}</td><td>{{ p.student_no }}</td><td><span class="tag {{ p.status }}">{{ p.status.replace('_',' ').capitalize() }}</span></td><td class="nowrap">{{ p.started_at or '-' }}</td><td class="nowrap">{{ p.ended_at or '-' }}</td>
+<td class="right">{{ (p.score ~ ' / ' ~ p.total_questions) if p.score is not none else '-' }}</td><td class="right">{{ p.events }}</td><td class="right"><a class="btn sm" href="{{ url_for('teacher.session_report', sid=p.session_id) }}">Session report</a></td></tr>
+{% else %}<tr><td colspan="8" class="empty">No students have joined yet. Share the access code <span class="code">{{ exam.access_code }}</span>.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/exam_detail.js') }}"></script>{% endblock %}

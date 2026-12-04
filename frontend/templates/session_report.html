@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Session report{% endblock %}
+{% from "_macros.html" import icon %}
+{% block content %}
+<div class="page-head"><div><div class="crumbs no-print"><a href="{{ url_for('teacher.reports_page') }}">Reports</a> / Session {{ s.id }}</div><h1>Examination session report</h1><p>Generated {{ generated }}. Flags below require review and do not prove misconduct.</p></div>
+<button class="btn no-print" onclick="window.print()">{{ icon('printer') }} Print or save as PDF</button></div>
+<section class="panel"><div class="body"><dl class="kv"><dt>Student</dt><dd>{{ s.full_name }} ({{ s.student_no }})</dd><dt>Examination</dt><dd>{{ s.title }}</dd><dt>Status</dt><dd>{{ s.status.replace('_',' ').capitalize() }}{% if s.source=='simulated' %} <span class="badge sim">Simulated</span>{% endif %}</dd>
+<dt>Started</dt><dd>{{ s.started_at or '-' }}</dd><dt>Ended</dt><dd>{{ s.ended_at or '-' }}</dd><dt>Frames analysed</dt><dd>{{ s.frames_processed }}</dd>
+<dt>Score</dt><dd>{{ (s.score ~ ' / ' ~ s.total_questions) if s.score is not none else '-' }}</dd><dt>Events</dt><dd>{{ events|length }}{% for k,v in by_type.items() %}{{ ', ' if loop.first else '; ' }}{{ k }}: {{ v }}{% endfor %}</dd></dl></div></section>
+<section class="panel"><header><h2>Recorded events</h2></header>
+{% for e in events %}<div class="body" style="border-bottom:1px solid var(--line);break-inside:avoid"><div style="display:grid;grid-template-columns:1fr 280px;gap:16px"><div>
+<h3>{{ e.label }} <span class="tag {{ e.severity }}" style="margin-left:8px;font-weight:400">{{ e.severity.capitalize() }}</span></h3><div class="muted small">{{ e.occurred_at }} | Review: {{ e.review_status }}</div><p style="margin:8px 0">{{ e.detail }}</p>{% if e.review_note %}<p class="small"><b>Teacher note:</b> {{ e.review_note }}</p>{% endif %}</div>
+<div>{% if e.evidence_id %}<img class="evidence-img" loading="lazy" alt="Evidence for {{ e.label }}" src="{{ url_for('teacher.evidence_file', event_id=e.id, kind='annotated') }}">{% else %}<div class="missing">No evidence image</div>{% endif %}</div></div></div>
+{% else %}<div class="empty">No suspicious events were recorded for this session.</div>{% endfor %}</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Live monitoring{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Live monitoring</h1><p>Frames are analysed on the server. The preview refreshes every second or two and shows detected faces and moving regions.</p></div></div>
+<div class="grid-main" style="grid-template-columns:260px minmax(0,1fr)">
+<section class="panel"><header><h2>Students in examination</h2></header><div class="session-list" id="list"><div class="empty">Loading...</div></div></section>
+<div id="detail"><div class="panel"><div class="empty">Select a student to see the live view.</div></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/live.js') }}"></script>{% endblock %}

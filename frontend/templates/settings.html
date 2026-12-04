@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Detection settings{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Detection settings</h1><p>Thresholds used by the image processing engine. Changes apply to examinations that start afterwards.</p></div></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Setting</th><th style="width:150px">Value</th><th>Unit</th><th>What it does</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="proc" style="display:flex;gap:8px"><button class="btn primary" id="save">Save settings</button><button class="btn" id="reset">Restore defaults</button></div></section>
+<div class="notice">Head position is estimated from where the detected face sits in the frame. It is not eye-gaze tracking, and looking away with the eyes alone is not detected.</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/settings.js') }}"></script>{% endblock %}

@@ -1,0 +1,19 @@
+{% from "_macros.html" import icon %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enter examination - ExamGuard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/student.css') }}"></head>
+<body class="student">{% include "_sprite.html" %}
+<div class="s-top"><div class="name">{{ icon('shield-alert') }} ExamGuard</div><a class="small" href="{{ url_for('teacher.dashboard') }}">Teacher sign in</a></div>
+<div class="s-wrap" style="max-width:480px"><div class="s-card">
+<h1>Enter your examination</h1><p class="muted">Use the access code your teacher gave you.</p>
+<form id="f"><div class="field"><label for="n">Full name</label><input id="n" type="text" maxlength="80" autocomplete="name" required></div>
+<div class="field"><label for="s">Student ID</label><input id="s" type="text" maxlength="30" required></div>
+<div class="field"><label for="c">Access code</label><input id="c" type="text" maxlength="10" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.1em" required></div>
+<div class="err" id="err" role="alert"></div><button class="btn primary" style="width:100%;justify-content:center">Continue</button></form></div>
+<p class="small muted">This examination uses your webcam. You will be asked for permission and shown what is monitored before anything starts.</p></div>
+<script>
+const f=document.getElementById('f'),err=document.getElementById('err');
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
+ try{const r=await fetch('/api/student/join',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n.value,student_id:s.value,code:c.value})});
+ const d=await r.json();if(!r.ok){err.textContent=d.error||'Could not continue.';return}location.href='/exam'}
+ catch(_){err.textContent='Cannot reach the server. Check that ExamGuard is running and try again.'}});
+</script></body></html>
